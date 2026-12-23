@@ -1,0 +1,238 @@
+.cover-screen {
+  position: fixed;
+  z-index: 300;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(155,95,163,.24), transparent 22rem),
+    linear-gradient(145deg, #1a0b23 0%, #100714 100%);
+  transition: opacity 1s cubic-bezier(.65,0,.35,1), visibility 1s;
+  overflow: hidden;
+}
+.cover-screen::before, .cover-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -20%;
+  pointer-events: none;
+}
+.cover-screen::before {
+  background:
+    radial-gradient(ellipse at 48% 45%, rgba(194,126,184,.3), transparent 28%),
+    radial-gradient(ellipse at 22% 75%, rgba(121,74,153,.18), transparent 32%);
+  filter: blur(30px);
+  animation: coverAurora 12s ease-in-out infinite alternate;
+}
+.cover-screen::after {
+  inset: 0;
+  opacity: .38;
+  background-image:
+    radial-gradient(rgba(255,227,242,.6) .8px, transparent 1.4px),
+    radial-gradient(rgba(211,163,218,.45) .7px, transparent 1.3px);
+  background-size: 89px 89px, 137px 137px;
+  mask-image: radial-gradient(ellipse at center, #000 15%, transparent 76%);
+}
+.cover-screen.opening {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.cover-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  text-align: center;
+}
+.cover-kicker {
+  margin: 0 0 22px;
+  color: rgba(244,213,230,.68);
+  font-size: 9px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+}
+.book-stage {
+  position: relative;
+  width: min(420px, 68vw);
+  height: min(540px, 58dvh);
+  perspective: 1500px;
+  cursor: pointer;
+  transition: transform .5s ease;
+}
+.book-stage:hover { transform: translateY(-8px); }
+.book-stage.opening { animation: bookLift 1s cubic-bezier(.65,0,.35,1) forwards; }
+.book-shadow {
+  position: absolute;
+  left: 12%;
+  right: 2%;
+  bottom: -22px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.55);
+  filter: blur(18px);
+}
+.closed-book {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  filter: drop-shadow(0 24px 35px rgba(0,0,0,.42));
+}
+.book-spine {
+  position: relative;
+  z-index: 2;
+  border-radius: 9px 0 0 9px;
+  background: linear-gradient(90deg, #351847 0%, #684079 70%, #8b5b92 100%);
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: inset 8px 0 14px rgba(0,0,0,.22);
+}
+.book-spine::before, .book-spine::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 5px;
+  height: 1px;
+  background: rgba(225,174,210,.32);
+}
+.book-spine::before { top: 70px; }
+.book-spine::after { bottom: 70px; }
+.book-spine span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 1px;
+  transform: translate(-50%, -50%) rotate(90deg);
+  background: rgba(244,201,225,.25);
+}
+.book-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0 13px 13px 0;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(238,187,218,.12), transparent 9rem),
+    linear-gradient(145deg, #5a326d 0%, #34204a 58%, #261735 100%);
+  box-shadow:
+    inset 0 0 0 9px rgba(43,21,56,.28),
+    inset 0 0 0 11px rgba(224,181,211,.12),
+    inset -18px 0 35px rgba(0,0,0,.2);
+  color: #f9edf4;
+}
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(242,203,224,.18);
+  border-radius: 3px;
+}
+.cover-small {
+  margin: 0 0 2px;
+  font-family: var(--serif);
+  font-size: clamp(13px, 2vw, 17px);
+  font-style: italic;
+  color: #dfbdd3;
+}
+.book-cover h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(52px, 9vw, 78px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.04em;
+  text-shadow: 0 4px 20px rgba(0,0,0,.18);
+}
+.book-cover h2 {
+  margin: 11px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(25px, 4.5vw, 35px);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.cover-dedication {
+  max-width: 230px;
+  margin: 0;
+  color: rgba(244,222,235,.72);
+  font-family: var(--serif);
+  font-size: clamp(13px, 2vw, 16px);
+  font-style: italic;
+  line-height: 1.45;
+}
+.cover-divider {
+  width: 185px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 4px;
+  color: #e4aecb;
+}
+.cover-divider span { height: 1px; flex: 1; background: rgba(228,174,203,.38); }
+.cover-divider b { font-size: 17px; font-weight: 400; }
+.cover-ornament {
+  position: absolute;
+  color: rgba(236,193,217,.42);
+  font-size: 13px;
+}
+.cover-ornament-top { top: 36px; }
+.cover-ornament-bottom { bottom: 34px; }
+.book-pages {
+  position: absolute;
+  z-index: -1;
+  right: -7px;
+  top: 8px;
+  bottom: 8px;
+  width: 12px;
+  border-radius: 0 7px 7px 0;
+  background: repeating-linear-gradient(90deg, #dcd1d3 0 2px, #fffaf1 2px 4px);
+  box-shadow: 4px 4px 10px rgba(0,0,0,.24);
+}
+.open-button {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 38px;
+  border: 1px solid rgba(235,195,215,.25);
+  border-radius: 999px;
+  padding: 0 8px 0 20px;
+  background: rgba(255,255,255,.06);
+  color: #eed9e5;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  transition: .3s ease;
+}
+.open-button i {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d6a0c1;
+  color: #2d1835;
+  font-style: normal;
+  transition: .3s ease;
+}
+.open-button:hover { background: rgba(255,255,255,.11); border-color: rgba(235,195,215,.48); }
+.open-button:hover i { transform: translateX(3px); }
+.cover-particles { position: absolute; inset: 0; overflow: hidden; }
+.cover-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #efd1e1;
+  box-shadow: 0 0 9px 2px rgba(240,196,218,.45);
+  animation: particleFloat linear infinite;
+}

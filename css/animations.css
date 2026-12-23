@@ -1,0 +1,64 @@
+@keyframes drift {
+  from { transform: translate3d(-8px, 10px, 0); opacity: .25; }
+  to { transform: translate3d(10px, -14px, 0); opacity: .8; }
+}
+@keyframes twinkle {
+  from { opacity: .25; transform: scale(.98); }
+  to { opacity: .68; transform: scale(1.02); }
+}
+@keyframes particleFloat {
+  from { transform: translateY(30px) scale(.5); opacity: 0; }
+  15% { opacity: .8; }
+  to { transform: translateY(-100dvh) scale(1.2); opacity: 0; }
+}
+@keyframes finalParticleFloat {
+  0%, 100% { opacity: .16; transform: translate3d(0, 6px, 0) scale(.65); }
+  50% { opacity: .9; transform: translate3d(0, -12px, 0) scale(1.2); }
+}
+@keyframes finalParticleBurst {
+  from { opacity: 0; transform: scale(.1); }
+  to { opacity: .9; transform: scale(1); }
+}
+@keyframes tapSparkle {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-20deg); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -85%) scale(1.35) rotate(18deg); }
+}
+@keyframes tapHeart {
+  0% { opacity: 0; transform: translate(0, 5px) scale(.5); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(11px, -22px) scale(1.2); }
+}
+@keyframes bookLift {
+  0% { transform: translateY(0) scale(1) rotateY(0); }
+  45% { transform: translateY(-18px) scale(1.04) rotateY(-8deg); }
+  100% { transform: translateY(-65px) scale(.78) rotateY(-20deg); }
+}
+@keyframes coverAurora {
+  from { transform: translate3d(-2%, 1%, 0) scale(.96); opacity: .7; }
+  to { transform: translate3d(2%, -1%, 0) scale(1.05); opacity: 1; }
+}
+@keyframes pageTurnNext {
+  from { opacity: .45; transform: perspective(1200px) rotateY(-9deg) translateX(18px); }
+  to { opacity: 1; transform: perspective(1200px) rotateY(0) translateX(0); }
+}
+@keyframes pageTurnPrevious {
+  from { opacity: .45; transform: perspective(1200px) rotateY(9deg) translateX(-18px); }
+  to { opacity: 1; transform: perspective(1200px) rotateY(0) translateX(0); }
+}
+.page.page-turn-next { transform-origin: left center; animation: pageTurnNext .48s cubic-bezier(.2,.75,.25,1) both; }
+.page.page-turn-previous { transform-origin: right center; animation: pageTurnPrevious .48s cubic-bezier(.2,.75,.25,1) both; }
+.page[data-page="closing"].page-turn-next .closing-particle,
+.page[data-page="closing"].page-turn-previous .closing-particle {
+  animation-name: finalParticleBurst, finalParticleFloat;
+  animation-duration: .8s, var(--particle-duration);
+  animation-timing-function: ease-out, ease-in-out;
+  animation-iteration-count: 1, infinite;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .75s ease, transform .75s cubic-bezier(.22,.61,.36,1);
+}
+.reveal.delay-1 { transition-delay: .15s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }

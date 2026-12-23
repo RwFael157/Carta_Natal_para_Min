@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16091f">
+  <meta name="description" content="Nosso Diario - uma historia escrita com carinho">
+  <title>Nosso Diario | Yasmin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=Italiana&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cover.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/letters.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="cover-screen" id="coverScreen" role="dialog" aria-label="Capa do nosso diario">
+    <div class="cover-particles" id="coverParticles" aria-hidden="true"></div>
+    <div class="cover-content">
+      <p class="cover-kicker">Uma historia guardada com carinho</p>
+      <div class="book-stage" id="openBook" tabindex="0" role="button" aria-label="Abrir Nosso Diario">
+        <div class="book-shadow"></div>
+        <div class="closed-book">
+          <div class="book-spine"><span></span></div>
+          <div class="book-cover">
+            <div class="cover-ornament cover-ornament-top">✦</div>
+            <p class="cover-small">para</p>
+            <h1>Yasmin</h1>
+            <div class="cover-divider"><span></span><b>♡</b><span></span></div>
+            <h2>Nosso Diario</h2>
+            <p class="cover-dedication">um pedaco da gente, guardado para sempre</p>
+            <div class="cover-ornament cover-ornament-bottom">✦</div>
+          </div>
+          <div class="book-pages"></div>
+        </div>
+      </div>
+      <button class="open-button" id="openButton" type="button">
+        <span>abrir o diario</span>
+        <i aria-hidden="true">→</i>
+      </button>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell" aria-hidden="true">
+    <header class="topbar">
+      <button class="brand" type="button" data-section="welcome" aria-label="Ir para boas-vindas">
+        <span class="brand-mark">N</span>
+        <span><small>nosso</small> Diario</span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Navegacao principal">
+        <button type="button" class="nav-link active" data-section="welcome">Inicio</button>
+        <button type="button" class="nav-link" data-section="story">Nossa historia</button>
+        <button type="button" class="nav-link" data-section="gallery">Fotos</button>
+        <button type="button" class="nav-link" data-section="letters">Cartas</button>
+        <button type="button" class="nav-link" data-section="details">Detalhes</button>
+        <button type="button" class="nav-link" data-section="closing">Final</button>
+      </nav>
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main class="pages" id="pages">
+      <section class="page active" id="welcome" data-page="welcome">
+        <div class="welcome-layout">
+          <div class="welcome-copy reveal">
+            <p class="eyebrow">Bem-vinda ao nosso diario</p>
+            <h1>Yasmin, <em>esta pagina é sua.</em></h1>
+            <div class="handwritten-note" id="welcomeText" data-editable>
+              <span class="placeholder-copy">Aqui entra a mensagem de boas-vindas escrita por você.</span>
+            </div>
+            <button class="primary-button" type="button" data-section="story">
+              continuar lendo <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="welcome-art reveal delay-1" aria-label="Ilustracao decorativa">
+            <div class="paper-frame">
+              <div class="paper-tape"></div>
+              <div class="empty-polaroid">
+                <span class="empty-heart">♡</span>
+                <small>Sua fotografia aqui</small>
+              </div>
+            </div>
+            <div class="floating-note">21 · 01 · 2026</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="story" data-page="story">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Cada momento importa</p>
+          <h1>Nossa historia</h1>
+          <p>Desde 21 de janeiro de 2026</p>
+        </div>
+        <div class="counter-card reveal" id="counter" aria-label="Tempo juntos">
+          <div><strong data-counter="days">0</strong><span>dias</span></div>
+          <div><strong data-counter="hours">0</strong><span>horas</span></div>
+          <div><strong data-counter="minutes">0</strong><span>minutos</span></div>
+          <div><strong data-counter="seconds">0</strong><span>segundos</span></div>
+        </div>
+        <article class="memory-note reveal" id="relationshipFeeling"></article>
+        <div class="timeline" id="timeline">
+          <article class="timeline-empty reveal">
+            <span>21 · 01 · 2026</span>
+            <h2>O inicio da nossa historia</h2>
+            <p>O primeiro momento oficial pode ser descrito aqui, com fotos e detalhes reais.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="gallery" data-page="gallery">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Instantes que guardamos</p>
+          <h1>Nossas fotografias</h1>
+        </div>
+        <div class="gallery-toolbar reveal">
+          <div class="category-filter" id="categoryFilter" aria-label="Filtrar fotografias"></div>
+          <span class="photo-count" id="photoCount">0 fotos</span>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-empty reveal">
+            <span>+</span>
+            <p>Adicione suas fotografias em <code>assets/photos</code></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="letters" data-page="letters">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Palavras que merecem ser guardadas</p>
+          <h1>Biblioteca de cartas</h1>
+        </div>
+        <div class="letters-grid" id="lettersGrid">
+          <article class="letter-empty reveal">
+            <div class="letter-spine"></div>
+            <div class="letter-cover">
+              <span>♡</span>
+              <h2>Uma carta para Yasmin</h2>
+              <p>Sua carta completa sera adicionada aqui.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="details" data-page="details">
+        <div class="section-heading reveal">
+          <p class="eyebrow">No carinho dos pequenos gestos</p>
+          <h1>Pequenas coisas que amo em você</h1>
+        </div>
+        <div class="details-grid" id="detailsGrid">
+          <article class="detail-card reveal"><span>♡</span><p>Esta parte fica pronta para receber mensagens pessoais suas.</p></article>
+        </div>
+        <div class="surprises" id="surprises">
+          <button class="secret-heart" type="button" id="secretHeart" aria-label="Abrir mensagem surpresa">♡</button>
+          <p>toque no coração</p>
+        </div>
+      </section>
+
+      <section class="page" id="closing" data-page="closing">
+        <div class="closing-stars" aria-hidden="true"></div>
+        <div class="closing-layout reveal">
+          <p class="eyebrow">A ultima pagina</p>
+          <h1>Para sempre cabe<br><em>aqui dentro.</em></h1>
+          <article class="final-letter" id="finalLetter">
+            <span class="letter-flourish">✦</span>
+            <p class="placeholder-copy">Sua carta final completa sera exibida aqui, sem resumos ou alteracoes.</p>
+          </article>
+          <button class="primary-button" type="button" data-section="welcome">reler o diario <span aria-hidden="true">↺</span></button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="section-dots" id="sectionDots" aria-label="Indicador de paginas"></aside>
+    <nav class="page-navigation" aria-labelledby="pageIndicator">
+      <button class="page-nav-button" id="previousPage" type="button" disabled>
+        <span aria-hidden="true">←</span> Página anterior
+      </button>
+      <div class="page-progress">
+        <span id="pageIndicator" aria-live="polite">Página 1 de 6</span>
+        <div class="page-progress-track" id="pageProgress" role="progressbar" aria-labelledby="pageIndicator" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+          <span id="pageProgressFill"></span>
+        </div>
+      </div>
+      <button class="page-nav-button" id="nextPage" type="button">
+        Próxima página <span aria-hidden="true">→</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia ampliada" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Fechar">×</button>
+    <figure>
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+  </div>
+
+  <div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-label="Carta" aria-hidden="true">
+    <button class="letter-modal-close" type="button" aria-label="Fechar carta">×</button>
+    <article class="letter-paper">
+      <p class="letter-date"></p>
+      <h2></h2>
+      <div class="letter-body"></div>
+      <nav class="letter-navigation" aria-labelledby="letterPageIndicator">
+        <button class="letter-nav-button" id="previousLetter" type="button" disabled>
+          <span aria-hidden="true">←</span> Página anterior
+        </button>
+        <span id="letterPageIndicator" aria-live="polite">Página 1 de 4</span>
+        <button class="letter-nav-button" id="nextLetter" type="button">
+          Próxima página <span aria-hidden="true">→</span>
+        </button>
+      </nav>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/content.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/letters.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/surprises.js"></script>
+  <script src="js/counter.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
